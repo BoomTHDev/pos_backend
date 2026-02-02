@@ -14,6 +14,10 @@ const EnvSchema = z.object({
 
   JWT_ACCESS_TTL: z.string(), // e.g. 10m
   JWT_REFRESH_TTL: z.string(), // e.g. 30d
+
+  LOG_LEVEL: z
+    .enum(["debug", "info", "warn", "error", "fatal"])
+    .default("info"),
 });
 
 /**
@@ -42,4 +46,6 @@ export const env = Object.freeze({
     ACCESS_TTL: parsed.data.JWT_ACCESS_TTL,
     REFRESH_TTL: parsed.data.JWT_REFRESH_TTL,
   },
+
+  LOG_LEVEL: parsed.data.LOG_LEVEL,
 });
